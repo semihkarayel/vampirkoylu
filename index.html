@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12162b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Vampire Village · Speaking Club</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧛</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Almendra:wght@400;700&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#171c38;--bg2:#0d1024;--card:#1c2140;--ink:#ece6d4;--mute:#a3a5c0;--blood:#c1303a;--gold:#e0b04f;--line:#2e3563;--glow:rgba(236,230,212,.2)}
+body.day{--bg1:#3b2a55;--bg2:#a8574c;--card:#2a2147;--line:#5a4678;--glow:rgba(255,196,110,.5)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{min-height:100vh;min-height:100dvh;font:17px/1.55 "Nunito Sans",system-ui,sans-serif;color:var(--ink);overscroll-behavior-y:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;
+background:radial-gradient(circle at 86% 4%,var(--glow) 0,transparent 20%),radial-gradient(1.5px 1.5px at 12% 18%,#fff8 50%,transparent),radial-gradient(1.5px 1.5px at 30% 8%,#fff6 50%,transparent),radial-gradient(1.5px 1.5px at 55% 22%,#fff7 50%,transparent),radial-gradient(1.5px 1.5px at 72% 12%,#fff6 50%,transparent),linear-gradient(180deg,var(--bg1),var(--bg2));background-attachment:fixed;transition:background 1s;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+main{max-width:600px;margin:0 auto;padding:12px 16px calc(40px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Almendra,Georgia,serif;margin:0 0 .4em;line-height:1.15}
+h1{font-size:clamp(2.4rem,11vw,3.8rem)}h2{font-size:1.8rem}h3{font-size:1.25rem;color:var(--gold)}
+p{margin:.4em 0 1em}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.mute{color:var(--mute);font-size:.92rem}
+.err{color:#ff8d94;font-size:.92rem}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid #6a73b5;border-radius:12px;padding:12px 16px;min-height:48px;cursor:pointer}
+button.on{background:var(--gold);color:#1a1a1a;border-color:var(--gold);font-weight:800}
+button:active{transform:scale(.98)}
+@media(hover:hover){button:hover{border-color:var(--gold)}}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{background:#3a4070;border-color:#3a4070;color:#c9cbe0;cursor:not-allowed}
+.btn{background:var(--blood);border-color:var(--blood);font-weight:800;font-size:1.05rem}
+.wide{width:100%;margin-top:10px}
+.sm{padding:6px 12px;min-height:40px;font-size:.9rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=text]{font:inherit;color:var(--ink);background:#0f1330;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0;flex:1;min-height:48px;-webkit-user-select:text;user-select:text}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.chip{display:inline-flex;gap:6px;align-items:center;background:#0f1330;border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.chip button{background:transparent;border:0;padding:0 0 0 6px;min-height:32px;color:var(--mute);font-size:1.2rem}
+.dead{opacity:.55;text-decoration:line-through}
+.opt{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.opt:last-child{border:0}
+.opt input{width:26px;height:26px;accent-color:var(--blood)}
+.step{display:inline-flex;align-items:center;gap:12px}.step b{min-width:1.5em;text-align:center}
+.pick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+.pick button{padding:14px 8px;min-height:58px;font-weight:600;background:#0f1330;overflow-wrap:anywhere}
+.pick button.on{background:var(--gold);color:#1a1a1a;border-color:var(--gold)}
+.script{font-family:Almendra,serif;font-size:1.45rem;line-height:1.35;border-left:4px solid var(--blood);padding-left:14px;margin:10px 0 12px}
+.role{text-align:center;padding:28px 14px}
+.big{font-size:5rem;line-height:1;margin-bottom:6px}
+.role.v{border-color:var(--blood);box-shadow:0 0 40px rgba(193,48,58,.4)}
+.dock{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));margin-top:14px;z-index:2}
+.dock .btn{box-shadow:0 4px 16px rgba(0,0,0,.45)}
+.dock .wide{margin:0}
+.bar2{display:flex;align-items:center;gap:10px;margin:6px 0}.bar2 i{display:block;height:10px;border-radius:5px;background:var(--blood);min-width:4px}
+.log p{margin:.25em 0;font-size:.95rem}
+.modal{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;padding:20px;z-index:9}
+.modal .card{max-width:380px;width:100%;margin:0}
+@media(prefers-reduced-motion:no-preference){.role{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.93);opacity:0}}.moon{animation:fl 5s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-6px)}}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const T={
+en:{title:"Vampire Village",tag:"The village sleeps. The vampires don't.",newg:"New game",resume:"Resume game",how:"How to play",home:"Menu",
+pl:"Players",add:"Add",ph:"Player name",dup:"This name is already used.",minh:"At least 4 players are needed. With fewer, the vampire wins on the first night.",start:"Start game",
+roles:"Roles",v:"Vampires",doc:"Doctor",seer:"Seer",vil:"Villagers",
+e1:"Add at least 4 players.",e2:"Vampires must be fewer than half of the players.",e3:"There are more special roles than players.",
+rn:{vampire:"Vampire",villager:"Villager",doctor:"Doctor",seer:"Seer"},
+rd:{vampire:"Hunt a villager every night. Look innocent by day.",villager:"Talk, persuade, find the vampires and vote.",doctor:"Protect one person each night (not the same person two nights in a row).",seer:"Learn whether one person is a vampire each night."},
+passto:"Pass the phone to",secret:"Make sure only you can see the screen.",imp:n=>"I'm "+n,hide:"Hide and pass on",wait:"Please wait…",you:"Your role",
+ni:"Night",nd:"Everyone takes a secret turn on the phone. Nobody needs to close their eyes. The order is random.",begin:"Begin",
+act:{vampire:"Who do you hunt tonight?",doctor:"Who do you protect?",seer:"Who do you investigate?",villager:"Who do you suspect?"},
+fake:"This choice changes nothing. It only keeps everyone's turn identical.",mates:"Fellow vampires:",alone:"You are the only vampire.",conf:"Confirm",
+saved:"Your move is saved.",isv:"A vampire!",nov:"Not a vampire.",
+dawn:"Morning has come",dn:"Nobody died last night. The village is safe!",dd:n=>n+" was killed in the night.",wasr:"Role:",cont:"Continue",
+day:"Day",disc:"Start your discussion. When you've finished, go to the vote.",tovote:"Go to vote",
+vote:"Vote",vq:"Who should be hanged?",abst:"Abstain",vd:"Cast vote",tally:"Votes",nobody:"A tie! Nobody was hanged.",hung:n=>n+" was hanged.",
+alive:"Alive",vw:"Vampires win!",ww:"Villagers win!",vws:"The village fell into darkness.",wws:"All vampires have been destroyed.",
+again:"New game",same:"Replay with same players",lg:"Game summary",snd:"Sound",leave:"Leave the game?",leaveD:"The current game will be lost.",stay:"Stay",
+L:{k:(d,n,r)=>`Night ${d}: ${n} (${r}) was killed.`,s:d=>`Night ${d}: Nobody died.`,h:(d,n,r)=>`Day ${d}: ${n} (${r}) was hanged.`,n:d=>`Day ${d}: The vote was tied.`},
+guide:[["Goal","Villagers must find and hang all the vampires. If the vampires equal the villagers in number, they win."],["How to use the phone","One phone sits in the middle of the group. When it's your turn, take it, tap 'I'm …', make your move, hide the screen and pass it on. No peeking at other people's screens!"],["One round","1) Everyone secretly sees their role. 2) Night: everybody takes a secret turn, villagers too, so nobody can tell who has a special role. 3) At dawn the victim is revealed. 4) You discuss freely. 5) Everyone votes secretly; the most votes is hanged, a tie means nobody."],["Good to know","Vampires see each other at night. If they disagree, the most chosen victim dies (ties are random). The doctor can't protect the same person twice in a row. The dead stay silent but their roles are revealed."]]},
+tr:{title:"Vampir Köylü",tag:"Köy uyuyor. Vampirler uyanık.",newg:"Yeni oyun",resume:"Oyuna devam et",how:"Nasıl oynanır?",home:"Menü",
+pl:"Oyuncular",add:"Ekle",ph:"Oyuncu adı",dup:"Bu isim zaten kullanılıyor.",minh:"En az 4 oyuncu gerekir. Daha azında vampir ilk gece kazanır.",start:"Oyunu başlat",
+roles:"Roller",v:"Vampir",doc:"Doktor",seer:"Kâhin",vil:"Köylü",
+e1:"En az 4 oyuncu ekle.",e2:"Vampir sayısı oyuncuların yarısından az olmalı.",e3:"Özel rol sayısı oyuncu sayısından fazla.",
+rn:{vampire:"Vampir",villager:"Köylü",doctor:"Doktor",seer:"Kâhin"},
+rd:{vampire:"Her gece bir köylüyü avla. Gündüz masum görün.",villager:"Konuş, ikna et, vampirleri bul ve oyla.",doctor:"Her gece bir kişiyi koru (aynı kişiyi üst üste iki gece koruyamazsın).",seer:"Her gece bir kişinin vampir olup olmadığını öğren."},
+passto:"Telefonu şuna ver:",secret:"Ekranı yalnızca senin görebildiğinden emin ol.",imp:n=>"Ben "+n,hide:"Gizle ve ilet",wait:"Lütfen bekle…",you:"Senin rolün",
+ni:"Gece",nd:"Herkes sırayla telefonda gizli hamlesini yapar. Kimsenin göz kapatmasına gerek yok. Sıra rastgeledir.",begin:"Başla",
+act:{vampire:"Bu gece kimi avlıyorsun?",doctor:"Kimi koruyorsun?",seer:"Kimi araştırıyorsun?",villager:"Kimden şüpheleniyorsun?"},
+fake:"Bu seçim hiçbir şeyi değiştirmez. Sadece herkesin turu aynı görünsün diye.",mates:"Vampir arkadaşların:",alone:"Tek vampirsin.",conf:"Onayla",
+saved:"Hamlen kaydedildi.",isv:"Vampir!",nov:"Vampir değil.",
+dawn:"Sabah oldu",dn:"Bu gece kimse ölmedi. Köy güvende!",dd:n=>n+" gece öldürüldü.",wasr:"Rolü:",cont:"Devam",
+day:"Gün",disc:"Tartışmaya başlayın. Tartışmanız bittiğinde oylamaya geçin.",tovote:"Oylamaya geç",
+vote:"Oylama",vq:"Kim asılsın?",abst:"Çekimser",vd:"Oyu ver",tally:"Oylar",nobody:"Eşitlik! Kimse asılmadı.",hung:n=>n+" asıldı.",
+alive:"Hayatta",vw:"Vampirler kazandı!",ww:"Köylüler kazandı!",vws:"Köy karanlığa teslim oldu.",wws:"Tüm vampirler yok edildi.",
+again:"Yeni oyun",same:"Aynı oyuncularla tekrar",lg:"Oyun özeti",snd:"Ses",leave:"Oyundan çıkılsın mı?",leaveD:"Mevcut oyun silinecek.",stay:"Kal",
+L:{k:(d,n,r)=>`Gece ${d}: ${n} (${r}) öldürüldü.`,s:d=>`Gece ${d}: Kimse ölmedi.`,h:(d,n,r)=>`Gün ${d}: ${n} (${r}) asıldı.`,n:d=>`Gün ${d}: Oylama berabere.`},
+guide:[["Amaç","Köylüler tüm vampirleri bulup asmalı. Vampirler köylülerle sayıca eşitlenirse vampirler kazanır."],["Telefon nasıl kullanılır?","Tek telefon grubun ortasında durur. Sıran gelince telefonu al, 'Ben …' düğmesine bas, hamleni yap, ekranı gizle ve diğerine ver. Başkasının ekranına bakmak yasak!"],["Bir tur","1) Herkes rolünü gizlice görür. 2) Gece: herkes sırayla gizli hamle yapar, köylüler de; böylece özel rolü kimin taşıdığı belli olmaz. 3) Sabah ölen açıklanır. 4) Serbestçe tartışırsınız. 5) Herkes gizlice oy verir; en çok oyu alan asılır, eşitlikte kimse asılmaz."],["Bilmen gerekenler","Vampirler gece birbirini görür. Aralarında anlaşamazlarsa en çok seçilen kurban ölür (eşitlikte rastgele). Doktor aynı kişiyi üst üste iki gece koruyamaz. Ölenler konuşmaz ama rolleri açıklanır."]]}
+};
+const ICON={vampire:"🧛",villager:"🧑‍🌾",doctor:"🩺",seer:"🔮"};
+const KEY="vk3";
+let S={lang:"en",snd:true,screen:"menu",players:[],o:{v:1,vAuto:true,doc:0,seer:0},log:[],inGame:false,modal:false,draft:"",err:""};
+try{const sv=JSON.parse(localStorage.getItem(KEY)||"null");if(sv&&sv.players){S=Object.assign(S,sv);S.modal=false;S.err="";S.inGame=false;S.back=null;S.screen="menu"}}catch(e){}
+const t=k=>T[S.lang][k];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const alive=()=>S.players.map((p,i)=>({...p,i})).filter(p=>p.alive);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const rn=i=>t("rn")[S.players[i].role];
+
+/* ---------- Sound effects (WebAudio, no files needed) ---------- */
+let AC;
+function tone(f,d,ty,v,at,f2){if(!S.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();
+const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+(at||0);o.type=ty||"sine";o.frequency.setValueAtTime(f,s);if(f2)o.frequency.exponentialRampToValueAtTime(f2,s+d);
+g.gain.setValueAtTime(v||.12,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+d)}catch(e){}}
+const seq=(a,d,ty,v,gap)=>a.forEach((f,i)=>tone(f,d,ty,v,i*gap));
+const SFX={click:()=>tone(520,.07,"triangle",.08),ok:()=>seq([660,880],.14,"triangle",.1,.09),pass:()=>tone(380,.25,"sine",.1,0,640),
+howl:()=>{tone(240,1.5,"sine",.16,0,520);tone(500,1.3,"sine",.08,.4,280)},bite:()=>{tone(150,.3,"sawtooth",.15,0,40);tone(1100,.07,"square",.06)},
+dawn:()=>seq([523,659,784,1047],.5,"sine",.1,.15),vote:()=>seq([300,260],.12,"square",.08,.1),
+win:()=>seq([523,659,784,1047,1319],.35,"triangle",.1,.13),lose:()=>seq([392,330,262,196],.4,"sawtooth",.08,.2)};
+const sfx=n=>{SFX[n]&&SFX[n]();if(navigator.vibrate&&n!=="click")navigator.vibrate(n==="bite"?[120,60,120]:40)};
+document.addEventListener("click",e=>{if(e.target.closest("button"))SFX.click()},true);
+
+/* ---------- Game logic (all handlers live in G to avoid clashes with DOM property names) ---------- */
+const G={};
+const go=s=>{S.screen=s;render();window.scrollTo(0,0)};
+G.go=go;
+G.lang=()=>{const p=$("pn");if(p)S.draft=p.value;S.lang=S.lang==="en"?"tr":"en";document.documentElement.lang=S.lang;render()};
+G.mute=()=>{S.snd=!S.snd;render()};
+G.autoV=()=>{if(S.o.vAuto){const n=S.players.length;S.o.v=n>=12?3:n>=8?2:1}};
+G.add=()=>{const el=$("pn"),v=(el?el.value:"").trim();if(!v)return;
+  if(S.players.some(p=>p.n.toLowerCase()===v.toLowerCase())){S.draft=v;S.err=t("dup");render();return}
+  if(S.players.length>=20)return;S.players.push({n:v,alive:true});S.draft="";S.err="";G.autoV();render();const e2=$("pn");if(e2)e2.focus()};
+G.del=i=>{S.players.splice(i,1);G.autoV();render()};
+G.opt=(k,v)=>{S.o[k]=v;render()};
+G.vstep=d=>{S.o.vAuto=false;S.o.v=Math.max(1,S.o.v+d);render()};
+G.check=()=>{const n=S.players.length,o=S.o;return n<4?"e1":o.v*2>=n?"e2":o.v+o.doc+o.seer>n?"e3":""};
+G.start=()=>{
+  if(G.check())return;
+  const n=S.players.length,o=S.o,roles=Array(o.v).fill("vampire");
+  if(o.doc)roles.push("doctor");if(o.seer)roles.push("seer");
+  while(roles.length<n)roles.push("villager");
+  shuffle(roles);S.players.forEach((p,i)=>{p.role=roles[i];p.alive=true});
+  S.day=0;S.log=[];S.lastSave=null;S.inGame=true;S.back=null;
+  try{navigator.wakeLock&&navigator.wakeLock.request("screen").catch(()=>{})}catch(e){}
+  G.turns("role",S.players.map((_,i)=>i));
+};
+G.turns=(ph,list)=>{S.ph=ph;S.q=list;S.qi=0;S.rdy=false;S.sel=null;S.res=false;go("turn")};
+G.ready=()=>{S.rdy=true;S.sel=null;S.res=false;sfx("ok");render()};
+G.sel=i=>{S.sel=i;render()};
+G.confirm=()=>{
+  const me=S.q[S.qi],r=S.players[me].role;
+  if(S.ph==="night"){if(r==="vampire")S.na.v[me]=S.sel;if(r==="doctor")S.na.d=S.sel;S.res=true;S.hold=Date.now()+3000;sfx("ok");render();setTimeout(()=>{if(S.screen==="turn"&&S.res)render()},3050)}
+  else{S.vt[me]=S.sel;G.next()}
+};
+G.next=()=>{
+  S.qi++;S.rdy=false;S.sel=null;S.res=false;
+  if(S.qi>=S.q.length){({role:G.beginNight,night:G.resolveNight,vote:G.tally})[S.ph]()}else{sfx("pass");render()}
+};
+G.beginNight=()=>{S.day++;S.na={v:{},d:null};sfx("howl");go("nightintro")};
+G.nightGo=()=>G.turns("night",shuffle(alive().map(p=>p.i)));
+G.resolveNight=()=>{
+  const c={};Object.values(S.na.v).forEach(x=>c[x]=(c[x]||0)+1);
+  const mx=Math.max(0,...Object.values(c)),top=Object.keys(c).filter(k=>c[k]===mx);
+  const vic=top.length?+top[(Math.random()*top.length)|0]:null;
+  S.lastSave=S.na.d;S.last=null;
+  if(vic!==null&&vic!==S.na.d){S.players[vic].alive=false;S.last=vic;S.log.push({k:"k",d:S.day,n:S.players[vic].n,r:rn(vic)});sfx("bite")}
+  else{S.log.push({k:"s",d:S.day});sfx("dawn")}
+  go("dawn");
+};
+G.win=()=>{const a=alive(),v=a.filter(p=>p.role==="vampire").length;return v===0?"w":v>=a.length-v?"v":null};
+G.finish=next=>{
+  const w=G.win();
+  if(w){S.win=w;S.inGame=false;S.back=null;sfx(w==="v"?"lose":"win");if(w==="v")setTimeout(()=>sfx("howl"),900);go("end");return}
+  next==="day"?go("day"):G.beginNight();
+};
+G.toVote=()=>{S.vt={};G.turns("vote",alive().map(p=>p.i))};
+G.tally=()=>{
+  const c={};Object.values(S.vt).forEach(x=>{if(x>=0)c[x]=(c[x]||0)+1});
+  const mx=Math.max(0,...Object.values(c)),top=Object.keys(c).filter(k=>c[k]===mx);
+  S.cnt=c;S.last=null;
+  if(top.length===1&&mx>0){const o=+top[0];S.players[o].alive=false;S.last=o;S.log.push({k:"h",d:S.day,n:S.players[o].n,r:rn(o)})}
+  else S.log.push({k:"n",d:S.day});
+  sfx("vote");go("tally");
+};
+G.homeBtn=()=>{if(S.inGame&&["turn","nightintro","dawn","day","tally"].includes(S.screen)){S.modal=true;render()}else G.home()};
+G.home=()=>{S.modal=false;S.inGame=false;S.back=null;S.screen="menu";render();window.scrollTo(0,0)};
+G.stay=()=>{S.modal=false;render()};
+
+
+/* ---------- Screens ---------- */
+const pickHtml=(list,s)=>'<div class="pick">'+list.map(p=>`<button class="${s===p.i?"on":""}" onclick="G.sel(${p.i})">${esc(p.n)}</button>`).join("")+"</div>";
+const aliveBox=()=>`<div class="card"><h3>${t("alive")} (${alive().length}/${S.players.length})</h3><div class="chips">${S.players.map(p=>`<span class="chip ${p.alive?"":"dead"}">${p.alive?"":ICON[p.role]+" "}${esc(p.n)}</span>`).join("")}</div></div>`;
+const logHtml=()=>`<div class="card log"><h3>${t("lg")}</h3>${S.log.map(e=>`<p>${t("L")[e.k](e.d,esc(e.n||""),e.r)}</p>`).join("")}</div>`;
+
+const V={
+menu(){return `<div class="role" style="padding:30px 0 20px"><div class="big moon" style="font-size:6rem">🌙</div><h1>${t("title")}</h1><p class="mute">${t("tag")}</p></div>
+<button class="btn wide" onclick="G.go('setup')">${t("newg")}</button><button class="wide" onclick="G.go('how')">${t("how")}</button>`},
+how(){return `<h2>${t("how")}</h2>${t("guide").map(g=>`<div class="card"><h3>${g[0]}</h3><p style="margin:0">${g[1]}</p></div>`).join("")}
+<div class="card"><h3>${t("roles")}</h3>${Object.keys(ICON).map(r=>`<p><b>${ICON[r]} ${t("rn")[r]}:</b> ${t("rd")[r]}</p>`).join("")}</div><button class="btn wide" onclick="G.go('setup')">${t("newg")}</button>`},
+setup(){const n=S.players.length,o=S.o,e=G.check(),vil=n-o.v-o.doc-o.seer;
+  return `<h2>${t("pl")} (${n})</h2><div class="card"><div class="row"><input type="text" id="pn" value="${esc(S.draft)}" oninput="S.draft=this.value" placeholder="${t("ph")}" maxlength="20" autocomplete="off" autocapitalize="words" enterkeyhint="done" onkeydown="if(event.key==='Enter')G.add()"><button class="btn sm" onclick="G.add()">${t("add")}</button></div>
+${S.err?`<p class="err" style="margin:8px 0 0">${S.err}</p>`:""}<div class="chips">${S.players.map((p,i)=>`<span class="chip">${esc(p.n)}<button aria-label="remove" onclick="G.del(${i})">×</button></span>`).join("")}</div><p class="mute" style="margin:10px 0 0">${t("minh")}</p></div>
+<div class="card"><h3>${t("roles")}</h3>
+<div class="opt"><span>🧛 ${t("v")}</span><span class="step"><button class="sm" onclick="G.vstep(-1)">−</button><b>${o.v}</b><button class="sm" onclick="G.vstep(1)">+</button></span></div>
+<label class="opt"><span>🩺 ${t("doc")}</span><input type="checkbox" ${o.doc?"checked":""} onchange="G.opt('doc',this.checked?1:0)"></label>
+<label class="opt"><span>🔮 ${t("seer")}</span><input type="checkbox" ${o.seer?"checked":""} onchange="G.opt('seer',this.checked?1:0)"></label>
+<div class="opt"><span>🧑‍🌾 ${t("vil")}</span><b>${Math.max(0,vil)}</b></div></div>
+${e?`<p class="err center">${t(e)}</p>`:""}<button class="btn wide" ${e?"disabled":""} onclick="G.start()">${t("start")}</button>`},
+turn(){
+  const me=S.q[S.qi],p=S.players[me],n=esc(p.n),r=p.role;
+  if(!S.rdy)return `<div class="card role"><p class="mute">${S.qi+1}/${S.q.length}</p><p class="mute" style="margin:0">${t("passto")}</p><h2 style="margin:.2em 0">${n}</h2><p class="mute">${t("secret")}</p><button class="btn" onclick="G.ready()">${t("imp")(n)}</button></div>`;
+  if(S.ph==="role")return `<div class="card role ${r==="vampire"?"v":""}"><p class="mute">${t("you")} · ${n}</p><div class="big">${ICON[r]}</div><h2>${t("rn")[r]}</h2><p>${t("rd")[r]}</p><button class="btn" onclick="G.next()">${t("hide")}</button></div>`;
+  const a=alive();
+  if(S.ph==="vote")return `<h2>🗳 ${n}</h2><div class="script">${t("vq")}</div>${pickHtml(a.filter(x=>x.i!==me),S.sel)}<div class="dock"><button class="btn wide" ${S.sel===null?"disabled":""} onclick="G.confirm()">${t("vd")}</button></div>`;
+  if(S.res){const q=r==="seer"?S.players[S.sel]:null;
+    return `<div class="card role"><div class="big">${q?(q.role==="vampire"?"🧛":"✅"):"🌙"}</div><h2>${q?esc(q.n)+": "+(q.role==="vampire"?t("isv"):t("nov")):t("saved")}</h2><button class="btn" ${Date.now()<S.hold?"disabled":""} onclick="G.next()">${Date.now()<S.hold?t("wait"):t("hide")}</button></div>`}
+  let list=a.filter(x=>x.i!==me),extra="";
+  if(r==="vampire"){list=a.filter(x=>x.role!=="vampire");const m=a.filter(x=>x.role==="vampire"&&x.i!==me).map(x=>esc(x.n));extra=`<p class="mute">${m.length?t("mates")+" <b>"+m.join(", ")+"</b>":t("alone")}</p>`}
+  if(r==="doctor")list=a.filter(x=>x.i!==S.lastSave);
+  if(r==="villager")extra=`<p class="mute">${t("fake")}</p>`;
+  return `<h2>${ICON[r]} ${n}</h2><div class="script">${t("act")[r]}</div>${extra}${pickHtml(list,S.sel)}<div class="dock"><button class="btn wide" ${S.sel===null?"disabled":""} onclick="G.confirm()">${t("conf")}</button></div>`;
+},
+nightintro(){return `<div class="card role"><div class="big moon">🌙</div><h2>${t("ni")} ${S.day}</h2><p>${t("nd")}</p><button class="btn" onclick="G.nightGo()">${t("begin")}</button></div>`},
+dawn(){const d=S.last!==null?S.players[S.last]:null;return `<div class="card role"><div class="big">${d?"🩸":"☀️"}</div><h2>${t("dawn")}</h2><p>${d?t("dd")("<b>"+esc(d.n)+"</b>")+"<br>"+t("wasr")+" "+ICON[d.role]+" <b>"+rn(S.last)+"</b>":t("dn")}</p><button class="btn" onclick="G.finish('day')">${t("cont")}</button></div>`},
+day(){return `<div class="card role"><div class="big">☀️</div><h2>${t("day")} ${S.day}</h2><p>${t("disc")}</p></div>${aliveBox()}<div class="dock"><button class="btn wide" onclick="G.toVote()">${t("tovote")}</button></div>`},
+tally(){const d=S.last!==null?S.players[S.last]:null,mx=Math.max(1,...Object.values(S.cnt));
+  return `<h2>🗳 ${t("tally")}</h2><div class="card">${Object.keys(S.vt).map(k=>`<p style="margin:.2em 0">${esc(S.players[k].n)} → ${S.vt[k]>=0?esc(S.players[S.vt[k]].n):"–"}</p>`).join("")}</div>
+<div class="card">${Object.keys(S.cnt).map(k=>`<div class="bar2"><span style="min-width:90px">${esc(S.players[k].n)}</span><i style="width:${S.cnt[k]/mx*55}%"></i><b>${S.cnt[k]}</b></div>`).join("")||"–"}</div>
+<div class="card role"><div class="big">${d?ICON[d.role]:"🤝"}</div><h2>${d?t("hung")(esc(d.n)):t("nobody")}</h2>${d?`<p>${t("wasr")} <b>${rn(S.last)}</b></p>`:""}<button class="btn" onclick="G.finish('night')">${t("cont")}</button></div>`},
+end(){const v=S.win==="v";return `<div class="card role ${v?"v":""}"><div class="big">${v?"🧛":"🏆"}</div><h1>${v?t("vw"):t("ww")}</h1><p>${v?t("vws"):t("wws")}</p><div class="chips" style="justify-content:center">${S.players.map(p=>`<span class="chip ${p.alive?"":"dead"}">${ICON[p.role]} ${esc(p.n)}</span>`).join("")}</div>
+<button class="btn wide" onclick="G.start()">${t("same")}</button><button class="wide" onclick="G.go('setup')">${t("again")}</button></div>${logHtml()}`}
+};
+function render(){
+  const night=["menu","setup","how","nightintro"].includes(S.screen)||(S.screen==="turn"&&S.ph!=="vote");
+  document.body.classList.toggle("day",!night);
+  const home=S.screen==="menu"?"<span></span>":`<button class="sm" onclick="G.homeBtn()">⌂ ${t("home")}</button>`;
+  $("app").innerHTML=`<div class="bar">${home}<span class="row"><button class="sm" onclick="G.mute()" aria-label="${t("snd")}">${S.snd?"🔊":"🔇"}</button><button class="sm" onclick="G.lang()">🌐 ${S.lang==="en"?"Türkçe":"English"}</button></span></div>`+V[S.screen]()
+  +(S.modal?`<div class="modal"><div class="card role"><h2>${t("leave")}</h2><p>${t("leaveD")}</p><button class="btn wide" onclick="G.home()">${t("home")}</button><button class="wide" onclick="G.stay()">${t("stay")}</button></div></div>`:"");
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+}
+document.documentElement.lang=S.lang;
+render();
+</script>
+</body>
+</html>
