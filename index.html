@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#12162b">
+<meta name="theme-color" id="tc" content="#12162b">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Vampire Village · Speaking Club</title>
@@ -13,9 +13,12 @@
 :root{--bg1:#171c38;--bg2:#0d1024;--card:#1c2140;--ink:#ece6d4;--mute:#a3a5c0;--blood:#c1303a;--gold:#e0b04f;--line:#2e3563;--glow:rgba(236,230,212,.2)}
 body.day{--bg1:#3b2a55;--bg2:#a8574c;--card:#2a2147;--line:#5a4678;--glow:rgba(255,196,110,.5)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#12162b;overscroll-behavior:none}
 html,body{margin:0;min-height:100%}
+body::before{content:"";position:fixed;inset:-80px 0;z-index:-1;background:radial-gradient(circle at 86% 4%,var(--glow) 0,transparent 20%),radial-gradient(1.5px 1.5px at 12% 18%,#fff8 50%,transparent),radial-gradient(1.5px 1.5px at 30% 8%,#fff6 50%,transparent),radial-gradient(1.5px 1.5px at 55% 22%,#fff7 50%,transparent),radial-gradient(1.5px 1.5px at 72% 12%,#fff6 50%,transparent),linear-gradient(180deg,var(--bg1),var(--bg2))}
+.hx{position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
 body{min-height:100vh;min-height:100dvh;font:17px/1.55 "Nunito Sans",system-ui,sans-serif;color:var(--ink);overscroll-behavior-y:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;
-background:radial-gradient(circle at 86% 4%,var(--glow) 0,transparent 20%),radial-gradient(1.5px 1.5px at 12% 18%,#fff8 50%,transparent),radial-gradient(1.5px 1.5px at 30% 8%,#fff6 50%,transparent),radial-gradient(1.5px 1.5px at 55% 22%,#fff7 50%,transparent),radial-gradient(1.5px 1.5px at 72% 12%,#fff6 50%,transparent),linear-gradient(180deg,var(--bg1),var(--bg2));background-attachment:fixed;transition:background 1s;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
 main{max-width:600px;margin:0 auto;padding:12px 16px calc(40px + env(safe-area-inset-bottom))}
 h1,h2,h3{font-family:Almendra,Georgia,serif;margin:0 0 .4em;line-height:1.15}
 h1{font-size:clamp(2.4rem,11vw,3.8rem)}h2{font-size:1.8rem}h3{font-size:1.25rem;color:var(--gold)}
@@ -62,6 +65,7 @@ input[type=text]{font:inherit;color:var(--ink);background:#0f1330;border:1px sol
 </head>
 <body>
 <main id="app"></main>
+<label class="hx" id="hl" aria-hidden="true"><input type="checkbox" switch tabindex="-1"></label>
 <script>
 const T={
 en:{title:"Vampire Village",tag:"The village sleeps. The vampires don't.",newg:"New game",resume:"Resume game",how:"How to play",home:"Menu",
@@ -113,8 +117,19 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a
 const rn=i=>t("rn")[S.players[i].role];
 
 /* ---------- Sound effects (WebAudio, no files needed) ---------- */
-let AC;
-function tone(f,d,ty,v,at,f2){if(!S.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();
+let AC,AU;
+function silentWav(){const n=4000,b=new Uint8Array(44+n*2),w=(o,x,l)=>{for(let i=0;i<l;i++)b[o+i]=(x>>(8*i))&255},a=(o,t)=>{for(let i=0;i<t.length;i++)b[o+i]=t.charCodeAt(i)};
+a(0,"RIFF");w(4,36+n*2,4);a(8,"WAVEfmt ");w(16,16,4);w(20,1,2);w(22,1,2);w(24,8000,4);w(28,16000,4);w(32,2,2);w(34,16,2);a(36,"data");w(40,n*2,4);
+let r="";b.forEach(x=>r+=String.fromCharCode(x));return "data:audio/wav;base64,"+btoa(r)}
+function unlockAudio(){
+  try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
+  try{if(!AU){AU=new Audio(silentWav());AU.loop=true;AU.setAttribute("playsinline","");AU.preload="auto"}
+    if(S.snd){const p=AU.play();p&&p.catch&&p.catch(()=>{})}else AU.pause()}catch(e){}
+  try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state!=="running")AC.resume()}catch(e){}
+}
+["pointerdown","touchend","click"].forEach(ev=>document.addEventListener(ev,unlockAudio,{capture:true,passive:true}));
+function hap(p){try{if(navigator.vibrate){navigator.vibrate(p);return}const l=$("hl");if(l){l.click();if(Array.isArray(p)||p>=40)setTimeout(()=>l.click(),80)}}catch(e){}}
+function tone(f,d,ty,v,at,f2){if(!S.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state!=="running")AC.resume();
 const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+(at||0);o.type=ty||"sine";o.frequency.setValueAtTime(f,s);if(f2)o.frequency.exponentialRampToValueAtTime(f2,s+d);
 g.gain.setValueAtTime(v||.12,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+d)}catch(e){}}
 const seq=(a,d,ty,v,gap)=>a.forEach((f,i)=>tone(f,d,ty,v,i*gap));
@@ -122,7 +137,7 @@ const SFX={click:()=>tone(520,.07,"triangle",.08),ok:()=>seq([660,880],.14,"tria
 howl:()=>{tone(240,1.5,"sine",.16,0,520);tone(500,1.3,"sine",.08,.4,280)},bite:()=>{tone(150,.3,"sawtooth",.15,0,40);tone(1100,.07,"square",.06)},
 dawn:()=>seq([523,659,784,1047],.5,"sine",.1,.15),vote:()=>seq([300,260],.12,"square",.08,.1),
 win:()=>seq([523,659,784,1047,1319],.35,"triangle",.1,.13),lose:()=>seq([392,330,262,196],.4,"sawtooth",.08,.2)};
-const sfx=n=>{SFX[n]&&SFX[n]();if(navigator.vibrate&&n!=="click")navigator.vibrate(n==="bite"?[120,60,120]:40)};
+const sfx=n=>{SFX[n]&&SFX[n]();if(n!=="click")hap(n==="bite"||n==="lose"?[120,60,120]:40)};
 document.addEventListener("click",e=>{if(e.target.closest("button"))SFX.click()},true);
 
 /* ---------- Game logic (all handlers live in G to avoid clashes with DOM property names) ---------- */
@@ -130,7 +145,7 @@ const G={};
 const go=s=>{S.screen=s;render();window.scrollTo(0,0)};
 G.go=go;
 G.lang=()=>{const p=$("pn");if(p)S.draft=p.value;S.lang=S.lang==="en"?"tr":"en";document.documentElement.lang=S.lang;render()};
-G.mute=()=>{S.snd=!S.snd;render()};
+G.mute=()=>{S.snd=!S.snd;unlockAudio();render()};
 G.autoV=()=>{if(S.o.vAuto){const n=S.players.length;S.o.v=n>=12?3:n>=8?2:1}};
 G.add=()=>{const el=$("pn"),v=(el?el.value:"").trim();if(!v)return;
   if(S.players.some(p=>p.n.toLowerCase()===v.toLowerCase())){S.draft=v;S.err=t("dup");render();return}
@@ -151,7 +166,7 @@ G.start=()=>{
 };
 G.turns=(ph,list)=>{S.ph=ph;S.q=list;S.qi=0;S.rdy=false;S.sel=null;S.res=false;go("turn")};
 G.ready=()=>{S.rdy=true;S.sel=null;S.res=false;sfx("ok");render()};
-G.sel=i=>{S.sel=i;render()};
+G.sel=i=>{S.sel=i;hap(12);render()};
 G.confirm=()=>{
   const me=S.q[S.qi],r=S.players[me].role;
   if(S.ph==="night"){if(r==="vampire")S.na.v[me]=S.sel;if(r==="doctor")S.na.d=S.sel;S.res=true;S.hold=Date.now()+3000;sfx("ok");render();setTimeout(()=>{if(S.screen==="turn"&&S.res)render()},3050)}
@@ -238,6 +253,7 @@ end(){const v=S.win==="v";return `<div class="card role ${v?"v":""}"><div class=
 function render(){
   const night=["menu","setup","how","nightintro"].includes(S.screen)||(S.screen==="turn"&&S.ph!=="vote");
   document.body.classList.toggle("day",!night);
+  document.documentElement.style.background=night?"#12162b":"#6a3f55";const tc=$("tc");if(tc)tc.setAttribute("content",night?"#12162b":"#3b2a55");
   const home=S.screen==="menu"?"<span></span>":`<button class="sm" onclick="G.homeBtn()">⌂ ${t("home")}</button>`;
   $("app").innerHTML=`<div class="bar">${home}<span class="row"><button class="sm" onclick="G.mute()" aria-label="${t("snd")}">${S.snd?"🔊":"🔇"}</button><button class="sm" onclick="G.lang()">🌐 ${S.lang==="en"?"Türkçe":"English"}</button></span></div>`+V[S.screen]()
   +(S.modal?`<div class="modal"><div class="card role"><h2>${t("leave")}</h2><p>${t("leaveD")}</p><button class="btn wide" onclick="G.home()">${t("home")}</button><button class="wide" onclick="G.stay()">${t("stay")}</button></div></div>`:"");
